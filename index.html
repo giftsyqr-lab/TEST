@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="icon.png" type="png">
+  <title>Lalune's Birthday!</title>
+  <meta name="description" content="Celebrate [name]'s birthday with this interactive webpage!">
+  <meta name="author" content="GIFTSY QR">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="surface">
+    <h1>Message</h1>
+    <br>
+    <button class="clicked">Click here to Your gift!</button>
+</div>
+<div class="container">
+    <nav>
+        <div class="logo">
+          <img src="icon.png" alt="Giftsy QR Logo">
+        </div>
+        <div class="nav-info">
+          <p>Date: 21/09/2025</p>
+          <p>To: Text</p>
+          <p>From: Text</p>
+          <p>Text</p>
+        </div>
+      </nav>
+      
+      <main>
+        <!-- Header -->
+        <header>
+          <h1>Text</h1>
+          <h2>Text</h2>
+        </header>
+      
+        <!-- Greeting -->
+        <section class="message">
+          <p>Text <br> Text</p>
+        </section>
+      
+        <!-- Countdown -->
+        <section class="card">
+          <h2>Time till date</h2>
+          <p id="countdown"></p>
+        </section>
+      
+        <!-- Personal Message -->
+        <section class="card">
+          <h2>A Message From David</h2>
+          <button class="btn" onclick="toggleMessage()">Show / Hide Message</button>
+          <div id="personalMessage" hidden>
+            <p>“Message”</p>
+          </div>
+        </section>
+      
+        <!-- Confetti + Music -->
+        <button class="btn" onclick="createConfetti()">🎉 Celebrate 🎉</button>
+        <button class="btn" onclick="document.getElementById('music').play()">Play Song 🎵<br>I really want to stay at your house</button>
+        <button class="btn" onclick="pauseMusic()">Stop Song ⏹️</button>
+        <audio id="music" loop>
+          <source src="song.mp3" type="audio/mp3">
+        </audio>
+      
+        <!-- Favorite Characters Cards -->
+        <h2>A message from the character</h2>
+        <section class="cards">
+          <div class="card lisa" style="background-color:#555;">
+            <img src="OIP.webp" alt="Lisa" class="character">
+            <h3 style="color:#ff0000;">Char name</h3>
+            <p style="text-align: left;">Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis sequi minima quasi dicta delectus eum nulla obcaecati? Sit quo vitae explicabo veritatis aliquam eaque? Qui doloremque ipsum molestiae quos cupiditate?</p>
+          </div>
+        </section>
+      
+        <!-- Guestbook -->
+        <section class="card">
+          <h2>Leave a Birthday Wish 💌 <br>Only you can see your own wishes!</h2>
+          <textarea id="wishInput" rows="3" style="width:90%;"></textarea><br>
+          <button class="btn" onclick="addWish()">Send Wish</button>
+          <ul id="wishList"></ul>
+        </section>
+      </main>
+      
+      <!-- Footer -->
+      <footer>
+        Made with ❤️ for name<br>
+        Powered by <strong>Giftsy QR-KH</strong> — 
+        <a href="https://giftsyqr-lab.github.io/GiftsyQR/" target="_blank" style="color:#555; text-decoration:underline;">Visit Giftsy QR-KH</a>
+      </footer>
+</div>
+
+<!-- External JS -->
+<script src="script.js"></script>
+</body>
+</html>

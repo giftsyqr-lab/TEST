@@ -1,0 +1,359 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.5),
+        rgba(0, 0, 0, 0.5)
+      ),
+      url("background.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    line-height: 1.7;
+    font-weight: 500;
+    overflow-x: hidden;
+    transition: all 0.3s;
+}
+.container {
+    width: 100%;
+    display: none;
+}
+.container.active {
+    display: block;
+}
+/* ===== Surface (Welcome Screen) ===== */
+.surface {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  /* Animated gradient background */
+  background: linear-gradient(135deg, #363636, #929292, #ffffff);
+  background-size: 300% 300%;
+  animation: gradientShift 8s ease infinite;
+
+  text-align: center;
+  transition: opacity 1s ease;
+  overflow: hidden;
+}
+
+.surface.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.surface h1 {
+  font-size: 3rem;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5),
+               0 0 40px rgba(0, 167, 158, 0.7);
+  animation: floatText 4s ease-in-out infinite;
+}
+
+.surface button {
+  margin-top: 2rem;
+  background: linear-gradient(135deg, #fafafa, #000000);
+  color: #000;
+  padding: 1.2rem 3rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+  transition: all 0.4s ease;
+}
+
+.surface button:hover {
+  transform: scale(1.08);
+  background: linear-gradient(135deg, #000000, #ffffff);
+  box-shadow: 0 0 30px rgba(156, 255, 6, 0.9);
+}
+
+/* Animations for surface */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes floatText {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* ===== Navbar ===== */
+nav {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: linear-gradient(90deg, #9c9c9c, #b35d02);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    flex-wrap: wrap;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 0.95rem;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.5);
+}
+
+/* (rest of your CSS unchanged …) */
+
+  
+  .logo img {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .nav-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: flex-end;
+  }
+  
+  .nav-info p {
+    margin: 0;
+    color: #fff;
+    font-weight: 600;
+  }
+  
+  /* Header */
+  header {
+    padding: 40px 10px 20px;
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+    color: #7a0000;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+  }
+  
+  h2 {
+    font-size: 1.3rem;
+    color: #ff0000;
+    margin-top: 10px;
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Sections */
+  section {
+    margin: 30px auto;
+    width: 90%;
+    max-width: 850px;
+  }
+  
+  /* Messages */
+  .message {
+    font-size: 1.1rem;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(6px);
+  }
+  
+  .character {
+    width: 200px;
+    margin-top: 20px;
+    animation: pulse 3s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  
+  /* Card */
+  .card {
+    background: linear-gradient(135deg, #000000, #d9f3ff);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 1.5s ease-in-out;
+    color: #333;
+  }
+  
+  .lisa {
+    background: linear-gradient(135deg, #2c2c2c, #1e1e1e);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 1.5s ease-in-out;
+    color: #ffffff;
+  }
+  
+  .lisa img {
+    width: 80%;
+    height: auto;
+    border-radius: 12px;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Cards container */
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin: 40px auto;
+  }
+  
+  .cards .card,
+  .cards .lisa {
+    max-width: 260px;
+    padding: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .cards .card:hover,
+  .cards .lisa:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+  
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    top: -10px;
+    border-radius: 50%;
+    animation: fall linear forwards;
+  }
+  
+  @keyframes fall {
+    to { transform: translateY(200vh) rotate(360deg); }
+  }
+  
+  /* Buttons */
+  .btn {
+    margin: 15px;
+    background: linear-gradient(135deg, #000000, #ffffff);
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .btn:hover {
+    transform: scale(1.08);
+    background: linear-gradient(135deg, #ffffff, #000000);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+  
+  /* Guestbook Wishes */
+  #wishList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 0;
+    padding: 12px 18px;
+    background: rgba(124, 124, 124, 0.8);
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    color: #333;
+    font-weight: 500;
+  }
+  
+  #wishList li button {
+    background: #ff6b6b;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #fff;
+    transition: 0.2s;
+  }
+  
+  #wishList li button:hover {
+    background: #e53935;
+    transform: scale(1.1);
+  }
+  
+  /* Footer */
+  footer {
+    width: 100%;
+    background: linear-gradient(90deg, #9b9b9b, #8a8a8a);
+    padding: 20px;
+    font-size: 0.85rem;
+    color: #333;
+    text-align: center;
+    margin-top: 40px;
+    border-top: 3px solid rgba(255, 255, 255, 0.5);
+  }
+  
+  /* Media Queries */
+  @media (max-width: 1024px) {
+    .cards { gap: 20px; }
+    .cards .card,
+    .cards .lisa { max-width: 220px; padding: 18px; }
+    .lisa img { width: 90%; height: auto; }
+  }
+  
+  @media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.1rem; }
+    .message { font-size: 1rem; }
+    nav { flex-direction: column; align-items: center; }
+    .nav-info { flex-direction: column; gap: 10px; }
+    .cards { flex-direction: column; gap: 20px; }
+    .cards .card,
+    .cards .lisa { width: 80%; padding: 15px; margin: 0 auto;}
+    .lisa img { width: 100%; height: auto; border-radius: 12px; }
+  }
+  
+  @media (max-width: 480px) {
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1rem; }
+    .cards { flex-direction: column; gap: 15px; }
+    .cards .card,
+    .cards .lisa { width: 95%; padding: 12px; text-align: center;  margin: 0 auto}
+    .lisa img { width: 100%; height: auto; border-radius: 10px; }
+    .btn { font-size: 0.9rem; padding: 10px 18px; }
+    footer { font-size: 0.75rem; }
+  }
+  /* ===== Responsive for smaller devices ===== */
+@media (max-width: 768px) {
+    .surface h1 {
+      font-size: 2rem;
+    }
+  
+    .surface button {
+      font-size: 1.1rem;
+      padding: 0.8rem 2rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .surface h1 {
+      font-size: 1.5rem;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.4),
+                   0 0 25px rgba(0, 167, 158, 0.6);
+    }
+  
+    .surface button {
+      font-size: 1rem;
+      padding: 0.7rem 1.5rem;
+    }
+  }
+  
